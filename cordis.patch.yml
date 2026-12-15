@@ -1,0 +1,14 @@
+# Layer inserted into any profile that lists @dsh-cc-switch/codex-bridge.
+#
+# We register exactly ONE host entry — the package's main module
+# (./index.js). The browser-side client (./client.js) is loaded
+# separately by the dsh-cordis-client-runner via `__ModuleLoader__`,
+# driven by `package.json#dsh.client` and the runtime's `clientPath`
+# resolution. Hosting it as a second loader entry would force the
+# host-side `import("@dsh-cc-switch/codex-bridge/client")` call to
+# evaluate the client module in Node — which trips
+# `ReferenceError: window is not defined` because the client file
+# is wrapped in `window.__ModuleLoader__.load({...})`.
+- insert:
+    - id: cc-switch-codex-host
+      name: '@dsh-cc-switch/codex-bridge'

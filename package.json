@@ -1,0 +1,42 @@
+{
+  "name": "@dsh-cc-switch/codex-bridge",
+  "version": "0.1.6",
+  "dshPatch": "dsh-cc-switch-0.1.6:package:version",
+  "description": "DeepSeek Harness plugin that bridges to CC Switch's stored Codex providers — serves two routes (`codex`, `ccswitch`) from a single OpenAI Responses + Chat Completions stack with sandbox / approval / reasoning controls.",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "ccswitch/",
+    "protocol/",
+    "llm/",
+    "discovery/",
+    "settings/",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./host": "./index.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/postbuild.mjs",
+    "clean": "node scripts/clean.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.3"
+  }
+}
